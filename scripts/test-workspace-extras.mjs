@@ -6,6 +6,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const page=await browser.newPage({viewport:{width:1440,height:900},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(base,{waitUntil:'networkidle'});
 await page.locator('.market-quote').first().waitFor({timeout:20000});
+const invalidWallet=await page.evaluate(async()=>{const r=await fetch('/api/wallet',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({address:'111111111111111111111111111111111'})});return r.status});assert.equal(invalidWallet,400);
 await page.getByRole('button',{name:/RBLX → USDC/}).click();await page.locator('.result').waitFor({timeout:30000});
 assert.match(await page.locator('.receipt-note').innerText(),/1 minute CoinGecko Pro API/);
 const address='2TARvnkoKF3YCaQKMjSzmRKV4xQG4PnTcwyEAmoU5apM';

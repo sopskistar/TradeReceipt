@@ -14,3 +14,4 @@
 - Corrected the stale hardcoded Launch hero output to the verified 0.518449 USDC. Added the genuine CMG Pro minute-candle receipt. Preserved the site's established design.
 - Added accessible mobile navigation and a compact transaction input placeholder. Verified every menu destination at 360, 390, 430, and 768 px.
 - Prepared the official demo storyboard and narration draft. No official video or voiceover was created; frontend approval remains required.
+- Pushed commit `a017b87` to `sopskistar/TradeReceipt` main. The existing public Vercel site updated automatically and passed signed-out production receipt, wallet, statement, ticker, mobile navigation, and export tests. The current Vercel CLI login is in another project scope and cannot inspect TradeReceipt's private deployment identifier; no duplicate project was created.

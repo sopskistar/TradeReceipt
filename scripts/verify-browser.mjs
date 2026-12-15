@@ -2,13 +2,14 @@ import {chromium} from 'playwright';
 import fs from 'node:fs';
 fs.mkdirSync('docs/screenshots',{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const base=process.env.TRADERECEIPT_BASE_URL||'http://localhost:3000';
 const sizes=[1920,1440,1280,768,430,390,360];
 const results=[];
 for(const width of sizes){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,acceptDownloads:true,recordVideo:width===1440?{dir:'docs/screenshots',size:{width:1440,height:900}}:undefined});
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://localhost:3000',{waitUntil:'networkidle',timeout:30000});
+ await page.goto(base,{waitUntil:'networkidle',timeout:30000});
  await page.waitForTimeout(1700);
  await page.screenshot({path:`docs/screenshots/hero-${width}.png`});
  const metrics=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,height:document.documentElement.scrollHeight,title:document.title}));

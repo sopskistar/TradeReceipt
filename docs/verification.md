@@ -4,7 +4,7 @@
 
 - `node scripts/check-providers.mjs`: local `SOLANA_RPC_URL` was a complete HTTPS Helius mainnet endpoint; Helius returned HTTP 200 and the genuine RBLX transaction. CoinGecko Analyst authentication returned HTTP 200 for the exact-mint RBLX pool list and historical minute candles. The diagnostic prints no credential values.
 - The local production API generated RBLX and CMG receipts using `CoinGecko Pro API` 1-minute completed candles. It also generated a verified Launch receipt with the historical comparison unavailable. CoinGecko Pro `simple/price` returned three timestamped market quotes.
-- The prior deployed commit returned HTTP 200 for RBLX after the Vercel RPC environment correction, but it used the public hourly GeckoTerminal fallback. The updated authenticated production path must be checked after deployment.
+- The public deployment at `https://tradereceipt.vercel.app/` returned HTTP 200 after commit `a017b87`. Its RBLX response used `CoinGecko Pro API` and a completed 1-minute benchmark. The public homepage showed the corrected 0.518449 USDC hero value and the mobile menu.
 
 ## Automated local results
 
@@ -15,6 +15,14 @@
 - `node scripts/verify-browser.mjs`: 1920, 1440, 1280, 768, 430, 390, and 360 px had no horizontal overflow or page errors. RBLX receipts, charts, screenshots, PNG download, and continuous downward/upward desktop scroll recording succeeded.
 - `node scripts/test-mobile-nav.mjs`: all six destinations, Escape dismissal, compact mobile placeholder, zero overflow and zero page errors passed at 360, 390, 430, and 768 px.
 - `node scripts/test-workspace-extras.mjs`: 3 CoinGecko market quotes, 2 discovered complete wallet swaps, RBLX and CMG receipts, 2 unique analyzed trades, 0.000173338 SOL verified network fees, CSV download, and zero page errors passed.
+
+## Production browser acceptance
+
+- Signed-out Chromium at the public URL passed `scripts/test-mobile-nav.mjs`: all six destinations and Escape at 360, 390, 430, and 768 px, with no overflow or page errors.
+- Signed-out Chromium passed `scripts/test-workspace-extras.mjs`: 3 live CoinGecko quotes, 2 bounded public wallet discoveries, authenticated RBLX and CMG receipt generation, 2 deduplicated analyzed trades, 0.000173338 SOL known fees, and a 793-byte CSV download.
+- Signed-out Chromium passed `scripts/smoke-browser.mjs`: genuine Launch explorer URL, 0.518449 USDC gross receipt output, unavailable historical comparison, receipt PNG download (148,362 bytes), copy/share fallback, privacy setting, duplicate prevention, invalid input, reduced-motion CSS, and zero page errors.
+- Signed-out Chromium passed `scripts/verify-browser.mjs` at 1920, 1440, 1280, 768, 430, 390, and 360 px on the actual public deployment. Every viewport had zero horizontal overflow and zero page errors; the production recording scrolls continuously down and back up.
+- Independent public API checks returned HTTP 200 for RBLX and CMG with `CoinGecko Pro API` 1-minute benchmarks and no Solana public-RPC fallback; Launch returned HTTP 200 as a partial receipt without a benchmark. Neither configured credential value appeared in the public homepage HTML.
 
 ## Financial audit
 
@@ -32,4 +40,4 @@ API credentials are server-side and `.env.local` is Git-ignored. Signature and e
 
 ## Visual evidence
 
-See [desktop hero](screenshots/hero-1440.png), [mobile hero](screenshots/hero-390.png), [RBLX receipt](screenshots/digital-receipt.png), [historical chart](screenshots/historical-chart.png), [cost breakdown](screenshots/cost-breakdown.png), [trading history](screenshots/trading-history.png), and [Trading Expense Statement](screenshots/trading-statement.png). The latest continuous internal scroll recording is `docs/screenshots/page@265c11c5a1f1a2a13dbd65594248cc2a.webm` (not the official demo).
+See [desktop hero](screenshots/hero-1440.png), [mobile hero](screenshots/hero-390.png), [RBLX receipt](screenshots/digital-receipt.png), [historical chart](screenshots/historical-chart.png), [cost breakdown](screenshots/cost-breakdown.png), [trading history](screenshots/trading-history.png), and [Trading Expense Statement](screenshots/trading-statement.png). The latest signed-out production continuous internal scroll recording is `docs/screenshots/page@f895a6008927f0a710e413faaf11a6bf.webm` (not the official demo).

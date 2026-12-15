@@ -52,6 +52,8 @@ These are historical public transactions, not customer activity. The RBLX swap o
 
 Solana mainnet RPC getTransaction supplies status, timestamp, signers, token balances, instructions, transfers, and metadata network fee. With a valid key, CoinGecko's on-chain API maps the input mint and supplies historical pool OHLCV. Without a key, or if that lookup is unavailable, the app uses CoinGecko's public GeckoTerminal API for exact-mint pool mapping and candles, labeled as such in the receipt. The market comparison is unavailable without a completed exact-pair observation near the transaction. Authenticated CoinGecko Analyst access was verified against Pro exact-mint pool mapping, minute OHLCV, and current market prices. The public GeckoTerminal path remains a labeled fallback.
 
+Verified CoinGecko Pro endpoints: `GET /api/v3/onchain/networks/solana/tokens/{mint}/pools`, `GET /api/v3/onchain/networks/solana/pools/{pool}/ohlcv/minute`, and `GET /api/v3/simple/price`. The server uses `https://pro-api.coingecko.com` with the `x-cg-pro-api-key` header. No extra API mode variable is needed. `getSignaturesForAddress` powers bounded wallet discovery; selected signatures use the same `getTransaction` receipt engine.
+
 See [architecture](docs/architecture.md) and [financial methodology](docs/financial-methodology.md).
 
 ## Architecture
@@ -69,9 +71,11 @@ The app is read-only. No smart contract, database, wallet permission, private ke
 
 ## Tests and screenshots
 
-Run npm test for deterministic reconstruction and calculation checks, and npm run build for a production build. The Chromium verification script is at scripts/verify-browser.mjs and expects the local server on port 3000. Browser results are in [browser-results.json](docs/browser-results.json), with screenshots in [docs/screenshots](docs/screenshots).
+Run `npm test` for deterministic reconstruction and calculation checks, and `npm run build` for a production build. Final results: 10 tests passed, build passed, and production dependency audit found 0 vulnerabilities. The Chromium verification scripts are `scripts/verify-browser.mjs`, `scripts/test-mobile-nav.mjs`, `scripts/test-workspace-extras.mjs`, and `scripts/smoke-browser.mjs`. Set `TRADERECEIPT_BASE_URL=https://tradereceipt.vercel.app` to run the latter three against production. Results and limitations are in [verification](docs/verification.md), with screenshots in [docs/screenshots](docs/screenshots).
 
 ![Receipt and historical comparison](docs/screenshots/receipt-and-analysis.png)
+
+![Trading Expense Statement](docs/screenshots/trading-statement.png)
 
 ## Coverage and limitations
 

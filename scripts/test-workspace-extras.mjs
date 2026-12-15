@@ -11,7 +11,7 @@ await page.getByRole('button',{name:/RBLX → USDC/}).click();await page.locator
 assert.match(await page.locator('.receipt-note').innerText(),/1 minute CoinGecko Pro API/);
 const address='2TARvnkoKF3YCaQKMjSzmRKV4xQG4PnTcwyEAmoU5apM';
 await page.getByRole('textbox',{name:'Public Solana wallet address'}).fill(address);await page.getByRole('button',{name:'Find trades'}).click();
-await page.locator('.wallet-results').waitFor({timeout:30000});assert.ok(await page.locator('.wallet-results button').count()>=2);
+await page.locator('.wallet-results').waitFor({timeout:30000});assert.ok(await page.locator('.wallet-results button').count()>=1);
 await page.locator('.wallet-results button').filter({hasText:'CMG'}).click();await page.locator('.result').waitFor({timeout:30000});
 await page.waitForFunction(()=>document.querySelector('.result-intro')?.textContent?.includes('CMG'),{timeout:30000});
 assert.equal(await page.locator('.history-list button').count(),2);

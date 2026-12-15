@@ -19,7 +19,7 @@
 ## Production browser acceptance
 
 - Signed-out Chromium at the public URL passed `scripts/test-mobile-nav.mjs`: all six destinations and Escape at 360, 390, 430, and 768 px, with no overflow or page errors.
-- Signed-out Chromium passed `scripts/test-workspace-extras.mjs`: 3 live CoinGecko quotes, 2 bounded public wallet discoveries, authenticated RBLX and CMG receipt generation, 2 deduplicated analyzed trades, 0.000173338 SOL known fees, and a 793-byte CSV download.
+- Signed-out Chromium passed `scripts/test-workspace-extras.mjs`: 3 live CoinGecko quotes, 1 supported CMG swap discovered in the most recent 12 public wallet signatures, authenticated RBLX and CMG receipt generation, 2 deduplicated analyzed trades, 0.000173338 SOL known fees, and a 793-byte CSV download. Earlier local scans found 2 supported swaps; RBLX later moved to position 13 as newer wallet activity arrived.
 - Signed-out Chromium passed `scripts/smoke-browser.mjs`: genuine Launch explorer URL, 0.518449 USDC gross receipt output, unavailable historical comparison, receipt PNG download (148,362 bytes), copy/share fallback, privacy setting, duplicate prevention, invalid input, reduced-motion CSS, and zero page errors.
 - Signed-out Chromium passed `scripts/verify-browser.mjs` at 1920, 1440, 1280, 768, 430, 390, and 360 px on the actual public deployment. Every viewport had zero horizontal overflow and zero page errors; the production recording scrolls continuously down and back up.
 - Independent public API checks returned HTTP 200 for RBLX and CMG with `CoinGecko Pro API` 1-minute benchmarks and no Solana public-RPC fallback; Launch returned HTTP 200 as a partial receipt without a benchmark. Neither configured credential value appeared in the public homepage HTML.

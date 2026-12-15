@@ -1,0 +1,57 @@
+{
+  "verifiedAt": "2026-12-14",
+  "network": "Solana mainnet",
+  "note": "Historical public transactions. Figures are transaction facts or labeled estimates, not customer activity.",
+  "rpcMethod": "getTransaction(jsonParsed, maxSupportedTransactionVersion=1)",
+  "cases": [
+    {
+      "signature": "5VBDBfbPBnKPMReT4xuL4MqCmhdw2VYQ43F6czfnScdYcWBjN6VqjhYq8vvkH96fudh2eUcoSXhkeGbn1xzvatP2",
+      "explorer": "https://solscan.io/tx/5VBDBfbPBnKPMReT4xuL4MqCmhdw2VYQ43F6czfnScdYcWBjN6VqjhYq8vvkH96fudh2eUcoSXhkeGbn1xzvatP2",
+      "transactionAt": "2026-12-14T01:00:23Z",
+      "status": "ready",
+      "input": {"mint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE", "symbol": "RBLX", "amount": "68.993"},
+      "output": {"mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "symbol": "USDC", "amount": "5162.5431"},
+      "outputRecipient": "63mKUjtjWzipPU4vthuBvQxpgZxcKjxmSuJyPeF8uZLQ",
+      "networkFeeSol": "0.000132739",
+      "otherIdentifiedFees": null,
+      "market": {
+        "provider": "CoinGecko GeckoTerminal",
+        "pool": "9uSc8XrFbKJBcFpcsNXaWJ4vu6YYDUVf8cQTsJJ8u5Wd",
+        "poolUrl": "https://www.geckoterminal.com/solana/pools/9uSc8XrFbKJBcFpcsNXaWJ4vu6YYDUVf8cQTsJJ8u5Wd",
+        "observationAt": "2026-12-14T01:00:00Z",
+        "resolution": "1 hour",
+        "secondsBeforeTransaction": 23,
+        "referenceRateUsdcPerRblx": "94.9327938170312",
+        "actualRateUsdcPerRblx": "74.827056368037337121",
+        "estimatedDifferencePercent": "-21.179",
+        "estimatedDifferenceUsdc": "-1387.155144",
+        "method": "Last completed hourly exact-pair pool close before transaction; output/input actual rate."
+      },
+      "limitations": ["The output was transferred to a separate recipient in the same transaction.", "The historical price difference is an estimate against an hourly market reference, not a separately charged fee or a contemporaneous executable quote.", "The market moved sharply; no causal interpretation of the difference is asserted."]
+    },
+    {
+      "signature": "4GphvPQfn9wP3A5UtFE1kqQrJFQxipbV1jLz6wKMfZh8ow3wcVYSduBku4XhkE9hVbkxNUtDfd5QLg23MQJoR9XT",
+      "explorer": "https://solscan.io/tx/4GphvPQfn9wP3A5UtFE1kqQrJFQxipbV1jLz6wKMfZh8ow3wcVYSduBku4XhkE9hVbkxNUtDfd5QLg23MQJoR9XT",
+      "transactionAt": "2026-11-19T11:42:25Z",
+      "status": "ready",
+      "input": {"mint": "7Wms5Quk6ZFe8aETjA1yKXz4WwjiH1sm9qWBt6SKpump", "symbol": "Launch", "amount": "250871.647245"},
+      "output": {"mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "symbol": "USDC", "amount": "0.518449"},
+      "networkFeeSol": "0.000014831",
+      "otherIdentifiedFees": null,
+      "market": null,
+      "limitations": ["Gross output comes from the parsed Jupiter route transfer. A later 0.1 USDC transfer explains why the signer's net balance increased less.", "An exact-pair completed historical pool candle was unavailable. No price difference is asserted."]
+    },
+    {
+      "signature": "vgtcMExxu8J3DxRgWFJWX1q5X5nuB72mbv3F3dwEZQWbVW1BQmyECtjWbjFd32UsWpeRvuHy7EjnFwsPmrHbB3v",
+      "explorer": "https://solscan.io/tx/vgtcMExxu8J3DxRgWFJWX1q5X5nuB72mbv3F3dwEZQWbVW1BQmyECtjWbjFd32UsWpeRvuHy7EjnFwsPmrHbB3v",
+      "transactionAt": "2026-12-12T01:41:41Z",
+      "status": "ready",
+      "input": {"mint": "8HeKAKqyCHXvQMZnAiV56sS3wDp5Pqi7RuYqYs4Apump", "symbol": "DOF", "amount": "27544.090782"},
+      "output": {"mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "symbol": "USDC", "amount": "6.168119"},
+      "networkFeeSol": "0.00002231",
+      "otherIdentifiedFees": null,
+      "market": null,
+      "limitations": ["Gross output comes from the parsed Jupiter route transfer. Later transfers totaling 0.99 USDC explain the lower net balance change.", "No suitable exact-pair completed historical pool candle was found."]
+    }
+  ]
+}

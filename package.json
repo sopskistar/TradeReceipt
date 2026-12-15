@@ -1,0 +1,43 @@
+{
+  "name": "tradereceipt",
+  "version": "1.0.0",
+  "description": "Turn Solana trades into understandable financial receipts. Discover trading fees, compare execution with historical CoinGecko market prices, and understand what your trades really cost.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "test": "node tests/analysis.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sopskistar/TradeReceipt.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sopskistar/TradeReceipt/issues"
+  },
+  "homepage": "https://github.com/sopskistar/TradeReceipt#readme",
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^1.91.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "postcss": "^8.5.35"
+  }
+}

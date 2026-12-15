@@ -1,0 +1,82 @@
+[
+  {
+    "width": 1920,
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "height": 4172,
+    "title": "TradeReceipt — Every trade deserves a receipt",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "height": 4071,
+    "title": "TradeReceipt — Every trade deserves a receipt",
+    "errors": [],
+    "receipt": "Receipt ready",
+    "download": "tradereceipt-5VBDBfbP.png",
+    "historyCount": 1
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "height": 4045,
+    "title": "TradeReceipt — Every trade deserves a receipt",
+    "errors": []
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "height": 4685,
+    "title": "TradeReceipt — Every trade deserves a receipt",
+    "errors": []
+  },
+  {
+    "width": 430,
+    "scrollWidth": 430,
+    "clientWidth": 430,
+    "height": 4962,
+    "title": "TradeReceipt — Every trade deserves a receipt",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "height": 4949,
+    "title": "TradeReceipt — Every trade deserves a receipt",
+    "errors": [],
+    "receipt": "Receipt ready"
+  },
+  {
+    "width": 360,
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "height": 5016,
+    "title": "TradeReceipt — Every trade deserves a receipt",
+    "errors": []
+  },
+  {
+    "reference": "openrail",
+    "title": "Openrail: get paid in stablecoins, from any chain",
+    "url": "https://openrail.incepture.dev/"
+  },
+  {
+    "reference": "tailswipe",
+    "title": "Tailswipe: swipe the long tail, skip the rugs",
+    "url": "https://tailswipe.vercel.app/"
+  },
+  {
+    "reference": "kinshield",
+    "title": "KinShield Nigeria — GPS Tracker Watches & Pepper Spray",
+    "url": "https://kinshield.vercel.app/"
+  },
+  {
+    "reference": "assetrights",
+    "title": "AssetRights — Investor rights for tokenized assets",
+    "url": "https://assetrights.vercel.app/"
+  }
+]

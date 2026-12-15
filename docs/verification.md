@@ -1,29 +1,35 @@
-# Verification
+# Verification — 15 December 2026
 
-Final local production verification: 15 December 2026. The publicly hosted deployment remains unverified.
+## Providers and genuine data
 
-## Automated results
+- `node scripts/check-providers.mjs`: local `SOLANA_RPC_URL` was a complete HTTPS Helius mainnet endpoint; Helius returned HTTP 200 and the genuine RBLX transaction. CoinGecko Analyst authentication returned HTTP 200 for the exact-mint RBLX pool list and historical minute candles. The diagnostic prints no credential values.
+- The local production API generated RBLX and CMG receipts using `CoinGecko Pro API` 1-minute completed candles. It also generated a verified Launch receipt with the historical comparison unavailable. CoinGecko Pro `simple/price` returned three timestamped market quotes.
+- The prior deployed commit returned HTTP 200 for RBLX after the Vercel RPC environment correction, but it used the public hourly GeckoTerminal fallback. The updated authenticated production path must be checked after deployment.
 
-- npm test: 8 financial and parsing tests passed, 0 failed. Tests use saved genuine Solana RPC responses plus isolated synthetic error/candle cases.
-- npm run build: passed on Next.js 15.5.29. Reported first-load JavaScript for the homepage: 117 kB. This is a build statistic, not a measured page-performance score.
-- npm audit --omit=dev --audit-level=moderate: 0 reported vulnerabilities after the patched PostCSS override.
-- node scripts/verify-browser.mjs: Chromium loaded the production build at 1920, 1440, 1280, 768, 430, 390, and 360 px. At each width, document scroll width equaled viewport width and no page errors were recorded. The 1440 and 390 px runs generated the genuine RBLX receipt; the 1440 px run downloaded a PNG. The script recorded continuous downward and upward scrolling at 1440 px.
-- node scripts/smoke-browser.mjs: passed a genuine Launch Solscan link, output reconstruction (0.518449 USDC), missing-market state, duplicate history count, copied summary, hidden reference in image, 148,119-byte PNG download, native-share fallback, invalid input, reduced-motion CSS, and no page errors.
+## Automated local results
 
-The final [desktop hero](screenshots/hero-1440.png), [mobile hero](screenshots/hero-390.png), [RBLX receipt](screenshots/digital-receipt.png), [mobile receipt](screenshots/mobile-receipt.png), [historical chart](screenshots/historical-chart.png), [cost section](screenshots/cost-breakdown.png), and [local history](screenshots/trading-history.png) were captured after the CoinGecko/GeckoTerminal fallback fix. The latest continuous internal recording is [the Chromium scroll recording](screenshots/page@688ae976c2ee3bcbbd1b82f2f91b4423.webm). This is not the official narrated hackathon demo.
+- `npm test`: 10 passed, 0 failed. This covers input parsing, Jupiter gross output reconstruction, fee attribution, completed minute and hourly candles, favorable comparison, failed and unsupported transactions, and RPC configuration parsing.
+- `npm run build`: passed on Next.js 15.5.29; homepage first-load JavaScript 120 kB as reported by the build, not a measured performance score.
+- `npm audit --omit=dev --audit-level=moderate`: 0 vulnerabilities.
+- `node scripts/smoke-browser.mjs`: genuine Launch explorer link, 0.518449 USDC gross output, unavailable benchmark, deduplicated local history, copy, privacy option, 148,362-byte PNG, share fallback, invalid input, reduced-motion CSS, and no page errors passed.
+- `node scripts/verify-browser.mjs`: 1920, 1440, 1280, 768, 430, 390, and 360 px had no horizontal overflow or page errors. RBLX receipts, charts, screenshots, PNG download, and continuous downward/upward desktop scroll recording succeeded.
+- `node scripts/test-mobile-nav.mjs`: all six destinations, Escape dismissal, compact mobile placeholder, zero overflow and zero page errors passed at 360, 390, 430, and 768 px.
+- `node scripts/test-workspace-extras.mjs`: 3 CoinGecko market quotes, 2 discovered complete wallet swaps, RBLX and CMG receipts, 2 unique analyzed trades, 0.000173338 SOL verified network fees, CSV download, and zero page errors passed.
 
 ## Financial audit
 
-RBLX: Solana RPC returned 68.993 RBLX out, 5,162.5431 USDC to the recipient, and a 132,739-lamport network fee. CoinGecko GeckoTerminal returned the exact RBLX/USDC pool. The last completed hourly candle ended 2026-12-14 01:00:00 UTC; the transaction was 23 seconds later. Reference rate: 94.9327938170312 USDC/RBLX. Execution rate: 74.827056368037337121 USDC/RBLX. Difference: −21.179%. The current-hour candle is excluded. The difference is a historical estimate, not a separately charged fee or causal claim.
+RBLX: 68.993 RBLX → 5,162.5431 USDC; 132,739 lamports (0.000132739 SOL) network fee. CoinGecko Pro exact RBLX/USDC minute candle closed at 2026-12-14 01:00:00 UTC, 23 seconds before the trade. Reference 94.9327938170312 USDC/RBLX; actual 74.827056368037337121 USDC/RBLX; estimated difference −21.179%.
 
-Launch: 250,871.647245 Launch → 0.518449 USDC; network fee 14,831 lamports. The gross output is read from a parsed Jupiter route transfer. A later 0.1 USDC transfer changes the signer's net balance but is not subtracted from the swap output. No defensible historical benchmark was found, so the comparison stays unavailable.
+CMG: 65.15905 CMG → 2,477.057156 USDC; 40,599 lamports (0.000040599 SOL) network fee. CoinGecko Pro exact CMG/USDC minute candle closed at 2026-12-14 14:30:00 UTC, 32 seconds before the trade. Reference 39.459576 USDC/CMG; actual 38.015550502961599348 USDC/CMG; estimated difference −3.660%.
 
-DOF: 27,544.090782 DOF → 6.168119 USDC; network fee 22,310 lamports. The output comes from a parsed Jupiter route transfer; later transfers totaling 0.99 USDC explain the lower net balance change. No historical benchmark is asserted.
+Launch: 250,871.647245 Launch → 0.518449 USDC; 14,831 lamports network fee. A later 0.1 USDC transfer changes the signer's net balance, so the parsed Jupiter route output is used. No defensible historical benchmark was found. DOF: 27,544.090782 DOF → 6.168119 USDC; 22,310 lamports network fee; later transfers explain the lower net balance. No benchmark is asserted.
 
-Priority fees are included in Solana's total transaction fee. Rent is not classified as a permanent trading expense. No protocol fee or combined economic cost is invented. Failed and unsupported transaction handling is covered by deterministic tests; a genuine failed mainnet example was not captured.
+The RBLX and CMG differences are historical estimates against prior completed candles, not separately charged fees, guaranteed avoidable losses, or causal claims. Priority fees are included in Solana's metadata fee; rent and unattributed protocol fees are not added as trading costs. Statement output amounts and estimated differences are grouped by exact mint rather than mixed across assets.
 
 ## Security and limits
 
-The route validates base58-like signatures and only three known HTTPS explorer hosts. It never fetches user-provided URLs. Upstream calls have 11-second timeouts and the API has a 12-request-per-minute in-memory per-IP limit. Private keys and wallet signing are not used. Environment files are Git-ignored; no secret values were found or recorded. CoinGecko API authentication is server-side but untested without a key. The public CoinGecko API returned 401 for RBLX pool lookup; the observed RBLX candle came from the labeled CoinGecko GeckoTerminal public fallback. This may be a hackathon sponsor-eligibility risk until an authorized CoinGecko API key is configured and the authenticated path is verified.
+API credentials are server-side and `.env.local` is Git-ignored. Signature and explorer inputs are validated; the server never fetches arbitrary user URLs. Wallet discovery is capped at 12 recent signatures and 10 results. Provider calls use 10–11-second timeouts. In-memory rate limits and caches protect individual instances but are not globally persistent. The product requests no wallet signatures, private keys, or automatic transactions. Public Solana RPC fallback is labeled on receipts if the configured endpoint fails. A market failure returns verified trade facts with an unavailable comparison.
 
-Only Jupiter v6 swaps with sufficiently attributable movements are supported. The rate limit is per server instance. The public Solana RPC and free market provider have availability and rate-limit constraints. No publicly hosted production smoke test has been completed.
+## Visual evidence
+
+See [desktop hero](screenshots/hero-1440.png), [mobile hero](screenshots/hero-390.png), [RBLX receipt](screenshots/digital-receipt.png), [historical chart](screenshots/historical-chart.png), [cost breakdown](screenshots/cost-breakdown.png), [trading history](screenshots/trading-history.png), and [Trading Expense Statement](screenshots/trading-statement.png). The latest continuous internal scroll recording is `docs/screenshots/page@265c11c5a1f1a2a13dbd65594248cc2a.webm` (not the official demo).

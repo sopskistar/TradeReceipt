@@ -6,3 +6,11 @@
 - Built the Next.js analysis API, receipt workspace, downloadable image, local history, historical chart, hero receipt composition, moving verified records, financial flow section, and responsive styles.
 - Ran deterministic financial tests and Chromium checks at seven viewport widths. Captured reference sites, app screenshots, and a continuous scroll recording. The initial browser pass found no page errors or horizontal overflow.
 - Significant user direction: build a premium receipt-centered product with genuine data and an approval checkpoint before official video production.
+# Final continuation — 15 December 2026
+
+- Recovered uncommitted provider work after the interruption. The local `.env.local` Helius line lacked `SOLANA_RPC_URL=`; corrected the name without printing the endpoint. A subsequent provider diagnostic returned HTTP 200 from Helius for RBLX and from CoinGecko Pro for the exact RBLX/USDC pool and historical minute candles.
+- Confirmed the existing production deployment recovered transaction analysis after the Vercel RPC variable correction. It still served the previous public hourly benchmark at that point, so the authenticated path was integrated into the updated application.
+- Added server-side authenticated CoinGecko Pro exact-pair minute-candle lookup with labeled GeckoTerminal fallback, bounded RPC public fallback, wallet discovery, live market quotes, rolling counters, and a local Trading Expense Statement.
+- Corrected the stale hardcoded Launch hero output to the verified 0.518449 USDC. Added the genuine CMG Pro minute-candle receipt. Preserved the site's established design.
+- Added accessible mobile navigation and a compact transaction input placeholder. Verified every menu destination at 360, 390, 430, and 768 px.
+- Prepared the official demo storyboard and narration draft. No official video or voiceover was created; frontend approval remains required.

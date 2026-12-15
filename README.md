@@ -4,13 +4,13 @@ TradeReceipt turns genuine Solana trades into understandable financial receipts 
 
 ![TradeReceipt desktop hero](docs/screenshots/hero-1440.png)
 
-## Run the verified preview
+## Live product
 
-No public deployment has been linked to this repository yet. Run the app locally:
+[Open TradeReceipt](https://tradereceipt.vercel.app/) — public, read-only analysis. To run locally:
 
 1. Install Node.js 20 or later.
 2. Run npm ci.
-3. Copy .env.example to .env.local. Both credentials are optional; a private Solana RPC endpoint improves reliability. Never expose keys in the browser.
+3. Copy .env.example to .env.local. Set COINGECKO_API_KEY and a complete HTTPS SOLANA_RPC_URL for reliable historical analysis. Never expose keys in the browser.
 4. Run npm run dev and open http://localhost:3000.
 5. Select **View a real example**, or paste one of the genuine signatures below.
 
@@ -22,7 +22,7 @@ A Solana transaction explorer can prove what happened, but most traders still ha
 
 ## The solution
 
-TradeReceipt reconstructs supported Jupiter swaps from the transaction, identifies the actual network fee, looks up the exact token pair in CoinGecko's on-chain data, and compares the fill with the last completed hourly market candle where available. It creates an evidence-backed receipt with a downloadable image and clear limitations.
+TradeReceipt reconstructs supported Jupiter swaps from the transaction, identifies the actual network fee, looks up the exact token pair in CoinGecko's on-chain data, and compares the fill with the last completed minute market candle when available, otherwise a completed hourly candle where available. It creates an evidence-backed receipt with a downloadable image and clear limitations.
 
 ## Core features
 
@@ -32,21 +32,25 @@ TradeReceipt reconstructs supported Jupiter swaps from the transaction, identifi
 - Download a receipt image, copy a summary, or use native sharing.
 - Hide the public transaction reference in the exported image.
 - Review analyzed trades saved locally in this browser; duplicates are replaced.
+- Discover recent supported Jupiter swaps from a public wallet address.
+- Export a date-filtered Trading Expense Statement as CSV or print-friendly PDF.
+- See timestamped live CoinGecko market prices.
 - Open the source transaction and the source market pool.
 
 ## Genuine verified examples
 
 | Historical transaction | Observed trade | Network fee | Historical comparison |
 | --- | --- | --- | --- |
-| [RBLX → USDC](https://solscan.io/tx/5VBDBfbPBnKPMReT4xuL4MqCmhdw2VYQ43F6czfnScdYcWBjN6VqjhYq8vvkH96fudh2eUcoSXhkeGbn1xzvatP2) | 68.993 RBLX → 5,162.5431 USDC | 0.000132739 SOL | Last completed hourly CoinGecko GeckoTerminal pool close; estimated −21.179% difference |
+| [RBLX → USDC](https://solscan.io/tx/5VBDBfbPBnKPMReT4xuL4MqCmhdw2VYQ43F6czfnScdYcWBjN6VqjhYq8vvkH96fudh2eUcoSXhkeGbn1xzvatP2) | 68.993 RBLX → 5,162.5431 USDC | 0.000132739 SOL | Last completed minute CoinGecko Pro pool close; estimated −21.179% difference |
+| [CMG → USDC](https://solscan.io/tx/4KV5S1xhgqdvmAwpqYuiDNC9nkU51fmoSZ8CkGLRjwLm6yP2EpLRfLN5L7WdobsFMDendeoUyykKYVNcW8SWJSPi) | 65.15905 CMG → 2,477.057156 USDC | 0.000040599 SOL | Last completed minute CoinGecko Pro pool close; estimated −3.660% difference |
 | [Launch → USDC](https://solscan.io/tx/4GphvPQfn9wP3A5UtFE1kqQrJFQxipbV1jLz6wKMfZh8ow3wcVYSduBku4XhkE9hVbkxNUtDfd5QLg23MQJoR9XT) | 250,871.647245 Launch → 0.518449 USDC | 0.000014831 SOL | Unavailable |
 | [DOF → USDC](https://solscan.io/tx/vgtcMExxu8J3DxRgWFJWX1q5X5nuB72mbv3F3dwEZQWbVW1BQmyECtjWbjFd32UsWpeRvuHy7EjnFwsPmrHbB3v) | 27,544.090782 DOF → 6.168119 USDC | 0.00002231 SOL | Unavailable |
 
-These are historical public transactions, not customer activity. The RBLX swap output went to a different address in the same transaction. The hourly reference was volatile; the estimated difference is not proof of a hidden fee or loss. Full provenance is in [verified-trades.json](evidence/verified-trades.json).
+These are historical public transactions, not customer activity. The RBLX swap output went to a different address in the same transaction. The minute reference was volatile; the estimated difference is not proof of a hidden fee or loss. Full provenance is in [verified-trades.json](evidence/verified-trades.json).
 
 ## How CoinGecko and Solana are used
 
-Solana mainnet RPC getTransaction supplies status, timestamp, signers, token balances, instructions, transfers, and metadata network fee. With a valid key, CoinGecko's on-chain API maps the input mint and supplies historical pool OHLCV. Without a key, or if that lookup is unavailable, the app uses CoinGecko's public GeckoTerminal API for exact-mint pool mapping and candles, labeled as such in the receipt. The market comparison is unavailable without a completed exact-pair observation near the transaction. Direct authenticated CoinGecko API access has not been verified in this environment and may be important for hackathon eligibility.
+Solana mainnet RPC getTransaction supplies status, timestamp, signers, token balances, instructions, transfers, and metadata network fee. With a valid key, CoinGecko's on-chain API maps the input mint and supplies historical pool OHLCV. Without a key, or if that lookup is unavailable, the app uses CoinGecko's public GeckoTerminal API for exact-mint pool mapping and candles, labeled as such in the receipt. The market comparison is unavailable without a completed exact-pair observation near the transaction. Authenticated CoinGecko Analyst access was verified against Pro exact-mint pool mapping, minute OHLCV, and current market prices. The public GeckoTerminal path remains a labeled fallback.
 
 See [architecture](docs/architecture.md) and [financial methodology](docs/financial-methodology.md).
 
@@ -60,9 +64,8 @@ The app is read-only. No smart contract, database, wallet permission, private ke
 
 | Variable | Purpose |
 | --- | --- |
-| SOLANA_RPC_URL | Optional private HTTPS mainnet RPC; public Solana RPC is the fallback |
-| COINGECKO_API_KEY | Optional server-side Demo or Pro/Analyst key |
-| COINGECKO_API_TIER | Set to pro for Pro/Analyst; leave blank for Demo |
+| SOLANA_RPC_URL | Complete private HTTPS mainnet RPC URL; public Solana RPC is the fallback |
+| COINGECKO_API_KEY | Server-side CoinGecko Analyst/Pro key; no API mode variable is needed |
 
 ## Tests and screenshots
 
@@ -72,9 +75,9 @@ Run npm test for deterministic reconstruction and calculation checks, and npm ru
 
 ## Coverage and limitations
 
-The MVP supports attributable Jupiter v6 swaps. Complex or ambiguous flows produce a partial or unsupported receipt. Historical comparison is based on the last completed hourly exact-pair pool candle no more than two hours before the trade; it is not an executable quote at the exact transaction second. Unavailable prices and independently unprovable protocol fees remain unavailable. Network fees are not added to the price difference, avoiding double counting. Manually analyzed trades do not represent complete wallet history. Local history stays on the device.
+The MVP supports attributable Jupiter v6 swaps. Complex or ambiguous flows produce a partial or unsupported receipt. Historical comparison is based on the last completed exact-pair pool candle (minute preferred within ten minutes, hourly fallback within two hours); it is not an executable quote at the exact transaction second. Unavailable prices and independently unprovable protocol fees remain unavailable. Network fees are not added to the price difference, avoiding double counting. Wallet discovery is bounded to recent transactions, and analyzed trades do not represent complete wallet history. Local history stays on the device.
 
-Current follow-up work: broader DEX coverage, independently attributable protocol fees, more robust multi-hop accounting, a dedicated RPC for production traffic, and additional historical market resolution with a CoinGecko Analyst key.
+Future development: broader DEX coverage, independently attributable protocol fees, embeddable receipts, and more robust multi-hop accounting. TradeReceipt Connect is a planned integration proof, not a shipped widget or third-party partnership. See the [roadmap](docs/roadmap.md).
 
 ## Security
 

@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-15",
   "network": "Solana mainnet",
   "note": "Historical public transactions. Figures are transaction facts or labeled estimates, not customer activity.",
   "rpcMethod": "getTransaction(jsonParsed, maxSupportedTransactionVersion=1)",
@@ -15,19 +15,43 @@
       "networkFeeSol": "0.000132739",
       "otherIdentifiedFees": null,
       "market": {
-        "provider": "CoinGecko GeckoTerminal",
+        "provider": "CoinGecko Pro API",
         "pool": "9uSc8XrFbKJBcFpcsNXaWJ4vu6YYDUVf8cQTsJJ8u5Wd",
         "poolUrl": "https://www.geckoterminal.com/solana/pools/9uSc8XrFbKJBcFpcsNXaWJ4vu6YYDUVf8cQTsJJ8u5Wd",
         "observationAt": "2026-12-14T01:00:00Z",
-        "resolution": "1 hour",
+        "resolution": "1 minute",
         "secondsBeforeTransaction": 23,
         "referenceRateUsdcPerRblx": "94.9327938170312",
         "actualRateUsdcPerRblx": "74.827056368037337121",
         "estimatedDifferencePercent": "-21.179",
         "estimatedDifferenceUsdc": "-1387.155144",
-        "method": "Last completed hourly exact-pair pool close before transaction; output/input actual rate."
+        "method": "Last completed minute exact-pair pool close before transaction; output/input actual rate."
       },
-      "limitations": ["The output was transferred to a separate recipient in the same transaction.", "The historical price difference is an estimate against an hourly market reference, not a separately charged fee or a contemporaneous executable quote.", "The market moved sharply; no causal interpretation of the difference is asserted."]
+      "limitations": ["The output was transferred to a separate recipient in the same transaction.", "The historical price difference is an estimate against the prior completed minute pool close, not a separately charged fee or a contemporaneous executable quote.", "The market moved sharply; no causal interpretation of the difference is asserted."]
+    },
+    {
+      "signature": "4KV5S1xhgqdvmAwpqYuiDNC9nkU51fmoSZ8CkGLRjwLm6yP2EpLRfLN5L7WdobsFMDendeoUyykKYVNcW8SWJSPi",
+      "explorer": "https://solscan.io/tx/4KV5S1xhgqdvmAwpqYuiDNC9nkU51fmoSZ8CkGLRjwLm6yP2EpLRfLN5L7WdobsFMDendeoUyykKYVNcW8SWJSPi",
+      "transactionAt": "2026-12-14T14:30:32Z",
+      "status": "ready",
+      "input": {"mint": "CMGi497VQA9RiHVWpQi5B847vN8RLaEwcMhB5kEUhkAQ", "symbol": "CMG", "amount": "65.15905"},
+      "output": {"mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "symbol": "USDC", "amount": "2477.057156"},
+      "networkFeeSol": "0.000040599",
+      "otherIdentifiedFees": null,
+      "market": {
+        "provider": "CoinGecko Pro API",
+        "pool": "AqGzLQmy12d4XPJrrnKFhEhHm2XGAcbzsRNWXUQCCFqU",
+        "poolUrl": "https://www.geckoterminal.com/solana/pools/AqGzLQmy12d4XPJrrnKFhEhHm2XGAcbzsRNWXUQCCFqU",
+        "observationAt": "2026-12-14T14:30:00Z",
+        "resolution": "1 minute",
+        "secondsBeforeTransaction": 32,
+        "referenceRateUsdcPerCmg": "39.459576",
+        "actualRateUsdcPerCmg": "38.015550502961599348",
+        "estimatedDifferencePercent": "-3.660",
+        "estimatedDifferenceUsdc": "-94.091330",
+        "method": "Last completed minute exact-pair pool close before transaction; output/input actual rate."
+      },
+      "limitations": ["The output was transferred to a separate recipient in the same transaction.", "Historical benchmark differences are estimates, not charged fees or guaranteed avoidable losses."]
     },
     {
       "signature": "4GphvPQfn9wP3A5UtFE1kqQrJFQxipbV1jLz6wKMfZh8ow3wcVYSduBku4XhkE9hVbkxNUtDfd5QLg23MQJoR9XT",

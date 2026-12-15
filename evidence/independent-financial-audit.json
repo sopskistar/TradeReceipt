@@ -1,0 +1,34 @@
+{
+  "auditedAt": "2026-12-15T18:02:12.240Z",
+  "method": "Independent Decimal calculation from verified transaction amounts and authenticated CoinGecko completed minute candles. The reference is not an executable quote.",
+  "results": [
+    {
+      "name": "RBLX",
+      "provider": "CoinGecko Pro API",
+      "requestPath": "/api/v3/onchain/networks/solana/pools/9uSc8XrFbKJBcFpcsNXaWJ4vu6YYDUVf8cQTsJJ8u5Wd/ohlcv/minute?before_timestamp=1797210023&limit=15&currency=token&token=base",
+      "baseMint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "transactionAt": 1797210023,
+      "candleStart": 1797209940,
+      "candleClose": 1797210000,
+      "referenceQuotePerBase": "94.9327938170312",
+      "actualOutputPerInput": "74.827056368037337121",
+      "differencePercent": "-21.179",
+      "differenceOutputTokens": "-1387.155144"
+    },
+    {
+      "name": "CMG",
+      "provider": "CoinGecko Pro API",
+      "requestPath": "/api/v3/onchain/networks/solana/pools/AqGzLQmy12d4XPJrrnKFhEhHm2XGAcbzsRNWXUQCCFqU/ohlcv/minute?before_timestamp=1797258632&limit=15&currency=token&token=base",
+      "baseMint": "CMGi497VQA9RiHVWpQi5B847vN8RLaEwcMhB5kEUhkAQ",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "transactionAt": 1797258632,
+      "candleStart": 1797258540,
+      "candleClose": 1797258600,
+      "referenceQuotePerBase": "39.459576",
+      "actualOutputPerInput": "38.015550502961599348",
+      "differencePercent": "-3.660",
+      "differenceOutputTokens": "-94.091330"
+    }
+  ]
+}

@@ -5,9 +5,9 @@ export const USDC='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 const JUPITER='JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4';
 export type Asset={mint:string;symbol:string;amount:string;decimals:number};
 export type Benchmark={provider:string;pool:string;observedAt:number;transactionAt:number;resolution:string;referenceRate:string;actualRate:string;differencePercent:string;differenceOutput:string;direction:'favorable'|'unfavorable';candles:number[][];url:string;method:string};
-export type Receipt={signature:string;status:'ready'|'partial'|'unsupported'|'failed';reason?:string;timestamp:number;network:'Solana mainnet';signer:string;recipient?:string;input?:Asset;output?:Asset;networkFeeSol:string;benchmark?:Benchmark;limitations:string[];explorer:string};
+export type Receipt={signature:string;status:'ready'|'partial'|'unsupported'|'failed';reason?:string;timestamp:number;network:'Solana mainnet';signer:string;feePayer:string;networkFeePaidByTrader:boolean;recipient?:string;input?:Asset;output?:Asset;networkFeeSol:string;benchmark?:Benchmark;limitations:string[];explorer:string};
 type Balance={accountIndex:number;mint:string;owner?:string;uiTokenAmount:{amount:string;decimals:number}};
-export type Tx={blockTime:number|null;meta:{err:unknown;fee:number;preTokenBalances?:Balance[];postTokenBalances?:Balance[];innerInstructions?:Array<{instructions:Array<{programId?:string}>}>};transaction:{message:{accountKeys:Array<string|{pubkey:string;signer?:boolean}>;instructions:Array<{programId?:string;parsed?:{type?:string;info?:Record<string,unknown>}}>};signatures:string[]}};
+export type Tx={blockTime:number|null;meta:{err:unknown;fee:number;preTokenBalances?:Balance[];postTokenBalances?:Balance[];innerInstructions?:Array<{index:number;instructions:Array<{programId?:string;parsed?:{type?:string;info?:Record<string,unknown>}}>}>};transaction:{message:{accountKeys:Array<string|{pubkey:string;signer?:boolean}>;instructions:Array<{programId?:string;parsed?:{type?:string;info?:Record<string,unknown>}}>};signatures:string[]}};
 const D=(v:string|number|bigint)=>new Decimal(String(v));
 export function parseSignature(value:string):string|null {let s=value.trim();if(s.startsWith('https://')){try{const u=new URL(s);if(!['solscan.io','explorer.solana.com','solana.fm'].includes(u.hostname)||(u.searchParams.get('cluster')&&u.searchParams.get('cluster')!=='mainnet-beta'))return null;s=u.pathname.match(/^\/(?:tx|transaction)\/([1-9A-HJ-NP-Za-km-z]{80,90})\/?$/)?.[1]||'';}catch{return null}}return /^[1-9A-HJ-NP-Za-km-z]{80,90}$/.test(s)?s:null;}
 const amt=(raw:string,decimals:number)=>D(raw).div(D(10).pow(decimals)).toFixed();
@@ -16,20 +16,26 @@ function changes(tx:Tx,owner:string){const pre=tx.meta.preTokenBalances||[],post
 export function reconstruct(tx:Tx,signature:string):Receipt{
  const signers=tx.transaction.message.accountKeys.filter(x=>typeof x==='object'&&x.signer).map(x=>(x as {pubkey:string}).pubkey);
  const fallback=tx.transaction.message.accountKeys[0],first=signers[0]||(typeof fallback==='string'?fallback:fallback.pubkey);
- const r:Receipt={signature,status:'unsupported',timestamp:tx.blockTime||0,network:'Solana mainnet',signer:first,networkFeeSol:amt(String(tx.meta.fee),9),limitations:[],explorer:'https://solscan.io/tx/'+signature};
+ const feePayer=typeof fallback==='string'?fallback:fallback.pubkey;
+ const r:Receipt={signature,status:'unsupported',timestamp:tx.blockTime||0,network:'Solana mainnet',signer:first,feePayer,networkFeePaidByTrader:feePayer===first,networkFeeSol:amt(String(tx.meta.fee),9),limitations:[],explorer:'https://solscan.io/tx/'+signature};
  if(tx.meta.err){r.status='failed';r.reason='This transaction failed. The network fee may still have been charged.';return r}
  const ix=[...tx.transaction.message.instructions,...(tx.meta.innerInstructions||[]).flatMap(x=>x.instructions)];
  if(!ix.some(x=>x.programId===JUPITER)){r.reason='No supported Jupiter swap instruction was found.';return r}
- const eligible=signers.map(owner=>({owner,c:changes(tx,owner)})).filter(x=>x.c.filter(y=>y.delta.isNegative()).length===1);
- const direct=eligible.find(x=>x.c.filter(y=>y.delta.isPositive()).length===1);
- const chosen=direct||eligible[0];if(!chosen){r.status='partial';r.reason='No single signer input could be attributed to the swap.';return r}
- r.signer=chosen.owner;const neg=chosen.c.filter(x=>x.delta.isNegative()),pos=chosen.c.filter(x=>x.delta.isPositive());
- r.input={mint:neg[0].mint,symbol:sym(neg[0].mint),amount:amt(neg[0].delta.abs().toFixed(0),neg[0].decimals),decimals:neg[0].decimals};
  const accounts=tx.transaction.message.accountKeys.map(k=>typeof k==='string'?k:k.pubkey),balances=[...(tx.meta.preTokenBalances||[]),...(tx.meta.postTokenBalances||[])];
  const account=(address:unknown)=>balances.find(b=>accounts[b.accountIndex]===address);
  const routeIndexes=tx.transaction.message.instructions.map((x,i)=>x.programId===JUPITER?i:-1).filter(i=>i>=0);
- const routeTransfers=(tx.meta.innerInstructions||[]).filter(group=>routeIndexes.includes((group as {index?:number}).index??-1)).flatMap(group=>group.instructions).map(ix=>(ix as {parsed?:{type?:string;info?:Record<string,unknown>}}).parsed).filter(x=>x&&['transfer','transferChecked'].includes(x.type||'')).map(x=>x!.info||{});
- const routeOutput=(mint:string)=>routeTransfers.filter(info=>account(info.destination)?.owner===chosen.owner&&account(info.destination)?.mint===mint&&account(info.source)?.owner!==chosen.owner).reduce((sum,info)=>sum.plus(String((info.tokenAmount as {amount?:string}|undefined)?.amount||info.amount||0)),D(0));
+ const routeGroups=(tx.meta.innerInstructions||[]).filter(group=>routeIndexes.includes(group.index)).filter(group=>group.instructions.some(ix=>ix.parsed&&['transfer','transferChecked'].includes(ix.parsed.type||'')&&('tokenAmount'in (ix.parsed.info||{})||'amount'in (ix.parsed.info||{}))));
+ if(routeGroups.length!==1){r.status='partial';r.reason='Multiple or untraceable Jupiter routes prevent a reliable single-trade receipt.';return r}
+ const routeTransfers=routeGroups[0].instructions.map(ix=>ix.parsed).filter(x=>x&&['transfer','transferChecked'].includes(x.type||'')).map(x=>x!.info||{});
+ const routeInput=(owner:string,mint:string)=>routeTransfers.filter(info=>account(info.source)?.owner===owner&&account(info.source)?.mint===mint&&!!account(info.destination)&&account(info.destination)?.owner!==owner).reduce((sum,info)=>sum.plus(String((info.tokenAmount as {amount?:string}|undefined)?.amount||info.amount||0)),D(0)).minus(routeTransfers.filter(info=>account(info.destination)?.owner===owner&&account(info.destination)?.mint===mint&&!!account(info.source)&&account(info.source)?.owner!==owner).reduce((sum,info)=>sum.plus(String((info.tokenAmount as {amount?:string}|undefined)?.amount||info.amount||0)),D(0)));
+ const eligible=signers.map(owner=>({owner,c:changes(tx,owner)})).filter(x=>x.c.filter(y=>y.delta.isNegative()).length===1);
+ const attributable=eligible.map(x=>({...x,rawInput:routeInput(x.owner,x.c.find(y=>y.delta.isNegative())!.mint)})).filter(x=>x.rawInput.greaterThan(0));
+ if(attributable.length!==1){r.status='partial';r.reason='A single Jupiter route input could not be attributed to one trader.';return r}
+ const chosen=attributable[0];r.signer=chosen.owner;r.networkFeePaidByTrader=r.feePayer===chosen.owner;const neg=chosen.c.filter(x=>x.delta.isNegative()),pos=chosen.c.filter(x=>x.delta.isPositive());
+ r.input={mint:neg[0].mint,symbol:sym(neg[0].mint),amount:amt(chosen.rawInput.toFixed(0),neg[0].decimals),decimals:neg[0].decimals};
+ if(!chosen.rawInput.equals(neg[0].delta.abs()))r.limitations.push('The trader’s net input balance includes separate movements or refunds. Swap input comes from attributable Jupiter route transfers.');
+ if(!r.networkFeePaidByTrader)r.limitations.push('The transaction network fee was paid by a different fee-payer account. It is not included in this trader’s personal fee total.');
+ const routeOutput=(mint:string)=>routeTransfers.filter(info=>account(info.destination)?.owner===chosen.owner&&account(info.destination)?.mint===mint&&!!account(info.source)&&account(info.source)?.owner!==chosen.owner).reduce((sum,info)=>sum.plus(String((info.tokenAmount as {amount?:string}|undefined)?.amount||info.amount||0)),D(0));
  if(pos.length===1){
   const x=pos[0],gross=routeOutput(x.mint);
   if(gross.greaterThan(0)){r.output={mint:x.mint,symbol:sym(x.mint),amount:amt(gross.toFixed(0),x.decimals),decimals:x.decimals};if(!gross.equals(x.delta))r.limitations.push('The signer’s net balance also includes separate transfers. The swap output comes from parsed Jupiter route transfers, not the net balance change.')}
@@ -52,5 +58,6 @@ export function benchmarkFromCandles(receipt:Receipt,pool:string,meta:{base:{add
  const reference=input.mint===base?D(completed[4]):D(1).div(completed[4]);
  const actual=D(output.amount).div(input.amount),diff=actual.minus(reference).div(reference).mul(100);
  const diffOutput=D(output.amount).minus(D(input.amount).mul(reference)),resolution=interval===60?'1 minute':'1 hour';
- return {provider:'CoinGecko GeckoTerminal',pool,observedAt:completed[0]+interval,transactionAt:receipt.timestamp,resolution,referenceRate:reference.toFixed(),actualRate:actual.toFixed(),differencePercent:diff.toDecimalPlaces(3).toFixed(3),differenceOutput:diffOutput.toDecimalPlaces(6).toFixed(6),direction:diff.isNegative()?'unfavorable':'favorable',candles:historical,url:'https://www.geckoterminal.com/solana/pools/'+pool,method:'Last completed '+resolution+' pool close before the transaction; rate is inverted when needed.'}
+ const oriented=input.mint===base?historical:historical.map(c=>[c[0],1/c[1],1/c[3],1/c[2],1/c[4],c[5]]);
+ return {provider:'CoinGecko GeckoTerminal',pool,observedAt:completed[0]+interval,transactionAt:receipt.timestamp,resolution,referenceRate:reference.toFixed(),actualRate:actual.toFixed(),differencePercent:diff.toDecimalPlaces(3).toFixed(3),differenceOutput:diffOutput.toDecimalPlaces(6).toFixed(6),direction:diff.isNegative()?'unfavorable':'favorable',candles:oriented,url:'https://www.geckoterminal.com/solana/pools/'+pool,method:'Last completed '+resolution+' pool close before the transaction, priced in output tokens per input token; rate is inverted when needed.'}
 }

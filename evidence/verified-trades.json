@@ -1,7 +1,7 @@
 {
   "verifiedAt": "2026-12-15",
   "network": "Solana mainnet",
-  "note": "Historical public transactions. Figures are transaction facts or labeled estimates, not customer activity. Receipt status is partial when trade facts are reconstructed but no defensible historical benchmark is available.",
+  "note": "Historical public transactions. Figures are transaction facts or labeled estimates, not customer activity. Receipt status is partial when trade facts are reconstructed but no defensible historical benchmark is available. networkFeeSol is the whole transaction fee; networkFeePaidByTrader identifies whether the analyzed trader was its on-chain payer.",
   "rpcMethod": "getTransaction(jsonParsed, maxSupportedTransactionVersion=1)",
   "cases": [
     {
@@ -33,13 +33,17 @@
         "actualRateUsdcPerRblx": "74.827056368037337121",
         "estimatedDifferencePercent": "-21.179",
         "estimatedDifferenceUsdc": "-1387.155144",
-        "method": "Last completed minute exact-pair pool close before transaction; output/input actual rate."
+        "method": "Last completed minute exact-pair pool close before transaction; output/input actual rate.",
+        "denomination": "output token per input token; CoinGecko currency=token returns quote token per base token"
       },
       "limitations": [
         "The output was transferred to a separate recipient in the same transaction.",
         "The historical price difference is an estimate against the prior completed minute pool close, not a separately charged fee or a contemporaneous executable quote.",
         "The market moved sharply; no causal interpretation of the difference is asserted."
-      ]
+      ],
+      "trader": "2TARvnkoKF3YCaQKMjSzmRKV4xQG4PnTcwyEAmoU5apM",
+      "feePayer": "2TARvnkoKF3YCaQKMjSzmRKV4xQG4PnTcwyEAmoU5apM",
+      "networkFeePaidByTrader": true
     },
     {
       "signature": "4KV5S1xhgqdvmAwpqYuiDNC9nkU51fmoSZ8CkGLRjwLm6yP2EpLRfLN5L7WdobsFMDendeoUyykKYVNcW8SWJSPi",
@@ -69,12 +73,16 @@
         "actualRateUsdcPerCmg": "38.015550502961599348",
         "estimatedDifferencePercent": "-3.660",
         "estimatedDifferenceUsdc": "-94.091330",
-        "method": "Last completed minute exact-pair pool close before transaction; output/input actual rate."
+        "method": "Last completed minute exact-pair pool close before transaction; output/input actual rate.",
+        "denomination": "output token per input token; CoinGecko currency=token returns quote token per base token"
       },
       "limitations": [
         "The output was transferred to a separate recipient in the same transaction.",
         "Historical benchmark differences are estimates, not charged fees or guaranteed avoidable losses."
-      ]
+      ],
+      "trader": "2TARvnkoKF3YCaQKMjSzmRKV4xQG4PnTcwyEAmoU5apM",
+      "feePayer": "2TARvnkoKF3YCaQKMjSzmRKV4xQG4PnTcwyEAmoU5apM",
+      "networkFeePaidByTrader": true
     },
     {
       "signature": "4GphvPQfn9wP3A5UtFE1kqQrJFQxipbV1jLz6wKMfZh8ow3wcVYSduBku4XhkE9hVbkxNUtDfd5QLg23MQJoR9XT",
@@ -97,7 +105,10 @@
       "limitations": [
         "Gross output comes from the parsed Jupiter route transfer. A later 0.1 USDC transfer explains why the signer's net balance increased less.",
         "An exact-pair completed historical pool candle was unavailable. No price difference is asserted."
-      ]
+      ],
+      "trader": "FcEJmmENcnbLexSuc9Kq8LKB5CC8SNLBfPjbjKJEWwgm",
+      "feePayer": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+      "networkFeePaidByTrader": false
     },
     {
       "signature": "vgtcMExxu8J3DxRgWFJWX1q5X5nuB72mbv3F3dwEZQWbVW1BQmyECtjWbjFd32UsWpeRvuHy7EjnFwsPmrHbB3v",
@@ -120,7 +131,10 @@
       "limitations": [
         "Gross output comes from the parsed Jupiter route transfer. Later transfers totaling 0.99 USDC explain the lower net balance change.",
         "No suitable exact-pair completed historical pool candle was found."
-      ]
+      ],
+      "trader": "2TLURourEXwogcu4gfnocuebUdN2UuPRddZGgHzGZVcD",
+      "feePayer": "2yqDqpGDRvY3EFNttdDKWYqYwqWmA8Bwf4Dgb4GvV5W3",
+      "networkFeePaidByTrader": false
     }
   ]
 }

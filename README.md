@@ -22,7 +22,7 @@ A Solana transaction explorer can prove what happened, but most traders still ha
 
 ## The solution
 
-TradeReceipt reconstructs supported Jupiter swaps from the transaction, identifies the actual network fee, looks up the exact token pair in CoinGecko's on-chain data, and compares the fill with the last completed minute market candle when available, otherwise a completed hourly candle where available. It creates an evidence-backed receipt with a downloadable image and clear limitations.
+TradeReceipt reconstructs one attributable Jupiter swap from route transfers, identifies the transaction's fee payer and network fee, then compares the fill with a completed exact-pair CoinGecko market candle where available. It creates an evidence-backed receipt with a downloadable image and clear limitations.
 
 ## Core features
 
@@ -39,14 +39,14 @@ TradeReceipt reconstructs supported Jupiter swaps from the transaction, identifi
 
 ## Genuine verified examples
 
-| Historical transaction | Observed trade | Network fee | Historical comparison |
+| Historical transaction | Observed trade | Transaction network fee | Historical comparison |
 | --- | --- | --- | --- |
 | [RBLX → USDC](https://solscan.io/tx/5VBDBfbPBnKPMReT4xuL4MqCmhdw2VYQ43F6czfnScdYcWBjN6VqjhYq8vvkH96fudh2eUcoSXhkeGbn1xzvatP2) | 68.993 RBLX → 5,162.5431 USDC | 0.000132739 SOL | Last completed minute CoinGecko Pro pool close; estimated −21.179% difference |
 | [CMG → USDC](https://solscan.io/tx/4KV5S1xhgqdvmAwpqYuiDNC9nkU51fmoSZ8CkGLRjwLm6yP2EpLRfLN5L7WdobsFMDendeoUyykKYVNcW8SWJSPi) | 65.15905 CMG → 2,477.057156 USDC | 0.000040599 SOL | Last completed minute CoinGecko Pro pool close; estimated −3.660% difference |
 | [Launch → USDC](https://solscan.io/tx/4GphvPQfn9wP3A5UtFE1kqQrJFQxipbV1jLz6wKMfZh8ow3wcVYSduBku4XhkE9hVbkxNUtDfd5QLg23MQJoR9XT) | 250,871.647245 Launch → 0.518449 USDC | 0.000014831 SOL | Unavailable |
 | [DOF → USDC](https://solscan.io/tx/vgtcMExxu8J3DxRgWFJWX1q5X5nuB72mbv3F3dwEZQWbVW1BQmyECtjWbjFd32UsWpeRvuHy7EjnFwsPmrHbB3v) | 27,544.090782 DOF → 6.168119 USDC | 0.00002231 SOL | Unavailable |
 
-These are historical public transactions, not customer activity. The RBLX swap output went to a different address in the same transaction. The minute reference was volatile; the estimated difference is not proof of a hidden fee or loss. Full provenance is in [verified-trades.json](evidence/verified-trades.json).
+These are historical public transactions, not customer activity. RBLX and CMG traders paid the listed network fees. Launch and DOF had a different on-chain fee payer; their transaction fees are shown but excluded from the trader's personal fee total. The RBLX swap output went to a different address in the same transaction. The minute reference was volatile; the estimated difference is not proof of a hidden fee or loss. Full provenance is in [verified-trades.json](evidence/verified-trades.json) and the [independent recalculation](evidence/independent-financial-audit.json).
 
 ## How CoinGecko and Solana are used
 
@@ -71,7 +71,7 @@ The app is read-only. No smart contract, database, wallet permission, private ke
 
 ## Tests and screenshots
 
-Run `npm test` for deterministic reconstruction and calculation checks, and `npm run build` for a production build. Final results: 10 tests passed, build passed, and production dependency audit found 0 vulnerabilities. The Chromium verification scripts are `scripts/verify-browser.mjs`, `scripts/test-mobile-nav.mjs`, `scripts/test-workspace-extras.mjs`, and `scripts/smoke-browser.mjs`. Set `TRADERECEIPT_BASE_URL=https://tradereceipt.vercel.app` to run the latter three against production. Results and limitations are in [verification](docs/verification.md), with screenshots in [docs/screenshots](docs/screenshots).
+Run `npm test` for deterministic reconstruction and calculation checks, and `npm run build` for a production build. The Chromium verification scripts are `scripts/verify-browser.mjs`, `scripts/test-mobile-nav.mjs`, `scripts/test-workspace-extras.mjs`, and `scripts/smoke-browser.mjs`. Set `TRADERECEIPT_BASE_URL=https://tradereceipt.vercel.app` to run the latter three against production. Current results and limitations are in [verification](docs/verification.md), with screenshots in [docs/screenshots](docs/screenshots).
 
 ![Receipt and historical comparison](docs/screenshots/receipt-and-analysis.png)
 
@@ -79,9 +79,9 @@ Run `npm test` for deterministic reconstruction and calculation checks, and `npm
 
 ## Coverage and limitations
 
-The MVP supports attributable Jupiter v6 swaps. Complex or ambiguous flows produce a partial or unsupported receipt. Historical comparison is based on the last completed exact-pair pool candle (minute preferred within ten minutes, hourly fallback within two hours); it is not an executable quote at the exact transaction second. Unavailable prices and independently unprovable protocol fees remain unavailable. Network fees are not added to the price difference, avoiding double counting. Wallet discovery is bounded to recent transactions, and analyzed trades do not represent complete wallet history. Local history stays on the device.
+The MVP supports one attributable Jupiter v6 swap. Multiple economic routes or ambiguous transfers produce a partial or unsupported receipt. Historical comparison uses a completed exact-pair pool candle (minute preferred within ten minutes, hourly fallback within two hours); it is not an executable quote at the transaction second. Unavailable prices and independently unprovable protocol fees remain unavailable. Only network fees paid by the analyzed trader enter personal statement totals. Wallet discovery scans 12 recent transactions, and analyzed trades do not represent complete wallet history. Local history stays on the device.
 
-Future development: broader DEX coverage, independently attributable protocol fees, embeddable receipts, and more robust multi-hop accounting. TradeReceipt Connect is a planned integration proof, not a shipped widget or third-party partnership. See the [roadmap](docs/roadmap.md).
+The [TradeReceipt Connect proof](docs/connect.md) is a working read-only embeddable preview that calls the same receipt API. It is not an SDK or a third-party partnership. See the [roadmap](docs/roadmap.md) for future integration plans.
 
 ## Security
 

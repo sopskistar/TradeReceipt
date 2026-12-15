@@ -2,7 +2,7 @@
 
 ## Working hackathon product
 
-TradeReceipt creates individual receipts for supported Solana Jupiter swaps, a bounded read-only public wallet trade discovery view, and a date-filtered Trading Expense Statement for locally analyzed trades. Receipts and statements distinguish verified network fees from estimated historical execution differences.
+TradeReceipt creates individual receipts for supported Solana Jupiter swaps, a bounded read-only public wallet trade discovery view, and a date-filtered Trading Expense Statement for locally analyzed trades. A small [embeddable preview](connect.md) proves that another application can display a receipt through the existing API. Receipts and statements distinguish verified personally paid network fees from estimated historical execution differences.
 
 ## Future work — not implemented or partnered
 

@@ -8,7 +8,7 @@
 
 ## Automated local results
 
-- `npm test`: 10 passed, 0 failed. This covers input parsing, Jupiter gross output reconstruction, fee attribution, completed minute and hourly candles, favorable comparison, failed and unsupported transactions, and RPC configuration parsing.
+- `npm test`: 16 passed, 0 failed. New regression cases cover unrelated same-token input transfers, multiple transfer-bearing Jupiter routes, fee-payer ownership, exact Decimal statement totals, genuine CMG reconstruction, and reversed chart units.
 - `npm run build`: passed on Next.js 15.5.29; homepage first-load JavaScript 120 kB as reported by the build, not a measured performance score.
 - `npm audit --omit=dev --audit-level=moderate`: 0 vulnerabilities.
 - `node scripts/smoke-browser.mjs`: genuine Launch explorer link, 0.518449 USDC gross output, unavailable benchmark, deduplicated local history, copy, privacy option, 148,362-byte PNG, share fallback, invalid input, reduced-motion CSS, and no page errors passed.
@@ -33,7 +33,7 @@ CMG: 65.15905 CMG → 2,477.057156 USDC; 40,599 lamports (0.000040599 SOL) netwo
 
 Launch: 250,871.647245 Launch → 0.518449 USDC; 14,831 lamports network fee. A later 0.1 USDC transfer changes the signer's net balance, so the parsed Jupiter route output is used. No defensible historical benchmark was found. DOF: 27,544.090782 DOF → 6.168119 USDC; 22,310 lamports network fee; later transfers explain the lower net balance. No benchmark is asserted.
 
-The RBLX and CMG differences are historical estimates against prior completed candles, not separately charged fees, guaranteed avoidable losses, or causal claims. Priority fees are included in Solana's metadata fee; rent and unattributed protocol fees are not added as trading costs. Statement output amounts and estimated differences are grouped by exact mint rather than mixed across assets.
+The RBLX and CMG differences were independently recalculated with authenticated CoinGecko Pro `currency=token` candles and Decimal; the previous −21.179% and −3.660% estimates were confirmed. They are not separately charged fees, guaranteed avoidable losses, or causal claims. Priority fees are included in Solana's metadata fee; rent and unattributed protocol fees are not added as trading costs. RBLX and CMG traders paid their transaction fees. Launch and DOF used different fee-payer accounts, so their observed transaction fees are excluded from personal statement totals. Statement output amounts and estimated differences are grouped by exact mint rather than mixed across assets. See [independent audit](../evidence/independent-financial-audit.json).
 
 ## Security and limits
 

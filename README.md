@@ -8,7 +8,7 @@ Discover the hidden cost of crypto trading through evidence-backed Solana swap r
 
 [![Live application](https://img.shields.io/badge/Live_app-TradeReceipt-245743?style=flat-square)](https://tradereceipt.vercel.app/) [![Solana mainnet](https://img.shields.io/badge/Solana-Mainnet-7655CA?style=flat-square)](https://solscan.io/tx/5VBDBfbPBnKPMReT4xuL4MqCmhdw2VYQ43F6czfnScdYcWBjN6VqjhYq8vvkH96fudh2eUcoSXhkeGbn1xzvatP2) [![CoinGecko](https://img.shields.io/badge/CoinGecko-Analyst_API-508B31?style=flat-square)](#coingecko-is-the-market-intelligence-engine) [![Verification](https://img.shields.io/badge/Recorded_tests-16_passed-245743?style=flat-square)](docs/verification.md)
 
-[**Launch TradeReceipt**](https://tradereceipt.vercel.app/) · [**Try TradeReceipt Connect**](https://tradereceipt.vercel.app/connect-example.html) · [**Inspect transaction evidence**](evidence/verified-trades.json) · [**Technical architecture**](docs/architecture.md)
+[**Launch TradeReceipt**](https://tradereceipt.vercel.app/) · [**Watch the official demo**](https://youtu.be/1iO9Iq9jPGM?si=FJr-1fRqr3NkSEkz) · [**Try TradeReceipt Connect**](https://tradereceipt.vercel.app/connect-example.html) · [**Inspect transaction evidence**](evidence/verified-trades.json) · [**Technical architecture**](docs/architecture.md)
 
 [![TradeReceipt's live financial intelligence interface](docs/screenshots/hero-1440.png)](https://tradereceipt.vercel.app/)
 
@@ -180,7 +180,7 @@ The [15 December 2026 verification record](docs/verification.md) distinguishes r
 | Receipt and statement export | PNG, CSV and print-friendly PDF verified |
 | Financial hardening | Route attribution, separate fee ownership, decimal totals, reversed chart units and CSV safety corrections |
 
-[Verification record](docs/verification.md) · [Build log](docs/build-log.md) · [Visual evidence](docs/screenshots) · [Demo walkthrough storyboard](docs/demo-storyboard.md)
+[Verification record](docs/verification.md) · [Build log](docs/build-log.md) · [Visual evidence](docs/screenshots) · [Official demo video](https://youtu.be/1iO9Iq9jPGM?si=FJr-1fRqr3NkSEkz) · [Demo walkthrough storyboard](docs/demo-storyboard.md)
 
 ## Run locally
 
@@ -247,4 +247,4 @@ The individual receipt offers immediate utility. Statements provide a reason to 
 
 Built for the **CoinGecko API × Superteam Long Tail Solana Hackathon — Trading & Financial Markets**.
 
-[Live application](https://tradereceipt.vercel.app/) · [TradeReceipt Connect](https://tradereceipt.vercel.app/connect-example.html) · [Source and evidence](evidence/verified-trades.json)
+[Live application](https://tradereceipt.vercel.app/) · [**Official demo video**](https://youtu.be/1iO9Iq9jPGM?si=FJr-1fRqr3NkSEkz) · [TradeReceipt Connect](https://tradereceipt.vercel.app/connect-example.html) · [Source and evidence](evidence/verified-trades.json)
